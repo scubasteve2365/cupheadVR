@@ -1,6 +1,6 @@
 # CupheadVR handoff
 
-Updated 2026-11-12 (RigB).
+Updated 2026-12-03 (RigB), for Steve's move to a new Claude account. No code or build change since 2026-11-12.
 
 ## Where things stand
 
@@ -17,6 +17,14 @@ Quest 3 (Virtual Desktop). 1.01 and 1.02 tested on RigB only.
 | build/package/CupheadVR-1.05.zip | a2392c8c68620cb5 |
 
 The repo is public: test work stays in local commits, and nothing is pushed without Steve's OK.
+
+## Migration (2026-12-03)
+
+Steve is moving to a new Claude account. The full snapshot (project memory, files, where it stands, resume message) is
+`MIGRATION_SNAPSHOT.md`: on this repo's branch `migration-snapshot` (to be removed from this public repo once the new project
+has read it) and kept in the private lab repo scubasteve2365/VRLab, branch `claude/project-thread-6rw9vd`, folder
+`games/CupheadVR/`. Nothing was built or launched for it. Last thing Steve tested: 1.05 on the Pimax Dream Air at 72 Hz,
+2026-11-12 (fpsVR: 22,919 frames in 318 s, 0 dropped, 35 reprojected, RTX 5090); he said "all looks good" and shipped it.
 
 ## For Steve to test in the headset
 
@@ -48,3 +56,21 @@ Reviewed 2026-11-09 against 1.02. Steve, 2026-11-09: this game is compliant enou
 | An add-on of the right bitness refuses to load (-32) | Fixed in 1.05, not verified (needs a broken add-on): retries once with the add-ons' off switches set | On -32, retry once with every implicit layer that has an off switch switched off, log which: small, native only |
 | VR fails and the player sees nothing | Fixed in 1.05, verified on RigB with a missing runtime (-51): banner and flat menu show the reason | Show "VR DID NOT START" with the error and a plain step, on the flat screen and in the mod menu: small to medium |
 | Head moved away from the recenter point (added from this mod) | Fixed in 1.01 | Already fixed |
+
+## Lessons added to LESSONS_LEARNED.md since that check (read 2026-12-03, version 2.19; code read only, nothing run)
+
+| Entry | First read for Cuphead VR |
+|---|---|
+| Flat panels stretch and shear on Virtual Desktop | Covered since 1.02: Picture Auto picks Steady (projection) on VDXR (XrRig.cs, RE_NOTES 1.02) |
+| DualSense without Steam Input: the mod menu won't open | Covered in code since 1.04 (own HID reader, RE_NOTES 1.04); not verified with a real pad |
+| A hook on a DLL the game loads late fails silently | Looks covered: DualSense.cpp loads xinput1_4.dll itself before hooking; a rising hook call counter in the log not checked |
+| Game speed changes with the headset's refresh rate | Passed on RigB 2026-11-10 (RE_NOTES "Game speed in VR"); Steve's 2026-11-12 RigA log reads 0.995 after the load |
+| The headset runs slower than the refresh rate it reports | Not checked: does the interpolation follow the real frame interval? |
+| Every extra Unity camera re-runs the game's per-camera scripts | Partly: the menu camera has its own layer mask and far plane 100 (MenuUI.cs); the eye cameras not checked |
+| The game's own VSync or frame cap turned back on during VR | Covered: the mod lifts the game's VSync whenever set during VR (RE_NOTES "Game speed in VR", log "lifted") |
+
+## Next steps (none started; Cuphead is released and quiet)
+
+1. Check the two open lesson rows above (real frame interval vs reported rate, eye cameras' masks and per-camera scripts) by reading the code, and only build if one is a real gap and Steve says go.
+2. Fix the two code comments in Plugin.cs and SpeedLog.cs that still cite old reference section numbers (next time the code is touched).
+3. Wait for player reports on 1.05; answer Open question 4 (keep running when the window loses focus) when Steve has a view.
