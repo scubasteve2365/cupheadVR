@@ -72,5 +72,5 @@ Reviewed 2026-11-09 against 1.02. Steve, 2026-11-09: this game is compliant enou
 ## Next steps (none started; Cuphead is released and quiet)
 
 1. Check the two open lesson rows above (real frame interval vs reported rate, eye cameras' masks and per-camera scripts) by reading the code, and only build if one is a real gap and Steve says go.
-2. Fix the two code comments in Plugin.cs and SpeedLog.cs that still cite old reference section numbers (next time the code is touched).
+2. DualSense: still untested with a real pad. Check it when Steve or a player has one on USB and Bluetooth with Steam Input off (log lines `PAD DualSense ...`). (The two code comments that cited old reference sections were already fixed: Plugin.cs and SpeedLog.cs now cite TECHNIQUES.md and TESTING.md.)
 3. Wait for player reports on 1.05; answer Open question 4 (keep running when the window loses focus) when Steve has a view.
